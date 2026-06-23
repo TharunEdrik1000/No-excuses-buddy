@@ -1,0 +1,46 @@
+{
+  "name": "duo-focus-buddy",
+  "version": "1.0.0",
+  "description": "DuoFocusBuddy - A gamified browser monitoring focus timer",
+  "main": "desktop-app/electron/dist/desktop-app/electron/main.js",
+  "scripts": {
+    "install:all": "npm install && cd desktop-app/react-ui && npm install",
+    "build:ui": "cd desktop-app/react-ui && npm run build",
+    "build:electron": "tsc -p desktop-app/electron/tsconfig.json",
+    "build:backend": "tsc -p backend/tsconfig.json",
+    "build:extension": "tsc -p extension/tsconfig.json",
+    "build": "npm run build:ui && npm run build:electron && npm run build:backend && npm run build:extension",
+    "dev:ui": "cd desktop-app/react-ui && npm run dev",
+    "dev:electron": "npm run build:electron && electron .",
+    "dev:backend": "ts-node backend/websocket-server/server.ts",
+    "start": "concurrently \"npm run dev:ui\" \"npm run dev:electron\"",
+    "clean": "rimraf dist desktop-app/electron/dist desktop-app/react-ui/dist"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "focus",
+    "timer",
+    "chrome-extension",
+    "websocket"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.13",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
